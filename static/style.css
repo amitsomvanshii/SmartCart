@@ -2,7 +2,7 @@
     --bg-modern: #2f68a1;      /* Light Cream/Gray */
     --accent-indigo: #4f46e5;  /* Modern Indigo */
     --text-main: #1f2937;      /* Slate Gray */
-    --card-bg: #9c0606;
+    --card-bg: #a8ba70;
     --price-green: #059669;    /* Modern Success Green */
 }
 
@@ -40,7 +40,7 @@ body {
 }
 
 .btn-buy {
-    background: var(--accent-indigo);
+    background: #059669;
     color: rgb(112, 53, 53);
     border: none;
 }
@@ -154,7 +154,7 @@ body {
     border-radius: 4px;
     position: relative;
     transition: 0.3s;
-    border: 1px solid #c33030;
+    border: 1px solid #615b5b;
 }
 
 .product-card:hover {
@@ -198,5 +198,5 @@ body {
 .btn-buy { background: #ffa41c; }
 
 /* --- Authentication Box (for later) --- */
-.auth-body { display: flex; justify-content: center; background: rgb(170, 58, 58); padding-top: 50px; }
+.auth-body { display: flex; justify-content: center; background: rgb(172, 117, 117); padding-top: 50px; }
 .auth-box { border: 1px solid #ddd; padding: 30px; border-radius: 8px; width: 350px; }
