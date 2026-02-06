@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart | ML-Powered Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <a href="/" class="logo">Smart<span>Cart</span></a>
+    </div>
+    
+    <form class="nav-search" action="/recommend" method="POST">
+        <input type="text" name="user_input" placeholder="Search products (e.g., 'blue running shoes')..." required>
+        <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+    
+    <div class="nav-right">
+        {% if session.get('user') %}
+            <div class="nav-link">Hello, {{ session['user'] }}<br><b>Account</b></div>
+            <a href="/logout" class="nav-link"><b>Logout</b></a>
+        {% else %}
+            <a href="/login" class="nav-link">Sign In</a>
+            <a href="/signup" class="nav-link"><b>Sign Up</b></a>
+        {% endif %}
+        <div class="nav-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+            <b>Cart</b>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <aside class="sidebar">
+        <h3>Filters</h3>
+        <div class="filter-group">
+            <h4>Category</h4>
+            <ul>
+                <li>Electronics</li>
+                <li>Fashion</li>
+                <li>Home & Kitchen</li>
+            </ul>
+        </div>
+        <div class="filter-group">
+            <h4>Customer Reviews</h4>
+            <p>⭐⭐⭐⭐ & Up</p>
+        </div>
+    </aside>
+
+    <section class="results">
+        <h2 class="results-title">
+            {% if query %} Results for "{{ query }}" {% else %} Featured Products {% endif %}
+        </h2>
+        
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card">
+                {% if p.isBestSeller %}<span class="best-seller">Best Seller</span>{% endif %}
+                <div class="img-container">
+                    <img src="{{ p.imgUrl }}" alt="product image">
+                </div>
+                <div class="product-info">
+                    <h4 title="{{ p.title }}">{{ p.title[:60] }}...</h4>
+                    <div class="rating">
+                        <span class="stars">★ {{ p.stars }}</span>
+                        <span class="review-count">({{ p.reviews }})</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="currency">₹</span>
+                        <span class="price-val">{{ p.price }}</span>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-add" onclick="alert('Added to Cart!')">Add to Cart</button>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

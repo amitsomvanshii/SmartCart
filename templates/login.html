@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign In | SmartCart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-box">
+        <a href="/" class="logo" style="color:black; text-align:center; display:block; text-decoration:none;">Smart<span>Cart</span></a>
+        <h1>Sign-In</h1>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p style="color:red; font-size: 14px;">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" required style="width:100%; padding:8px; margin:5px 0; border: 1px solid #ddd; border-radius: 3px;">
+            
+            <label>Password</label>
+            <input type="password" name="password" required style="width:100%; padding:8px; margin:5px 0; border: 1px solid #ddd; border-radius: 3px;">
+            
+            <button type="submit" class="btn-buy" style="width:100%; margin-top:15px; cursor:pointer; padding: 10px;">Sign In</button>
+        </form>
+        
+        <p style="font-size: 12px; margin-top: 20px; text-align: center;">
+            New to SmartCart? <a href="/signup">Create your account</a>
+        </p>
+    </div>
+</body>
+</html>
