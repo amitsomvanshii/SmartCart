@@ -74,16 +74,34 @@
                         <span class="currency">₹</span>
                         <span class="price-val">{{ p.price }}</span>
                     </div>
-                    <div class="actions">
-                        <button class="btn-add" onclick="alert('Added to Cart!')">Add to Cart</button>
-                        <button class="btn-buy">Buy Now</button>
-                    </div>
+                   <div class="actions">
+                      <button class="btn-add" onclick="updateCart()">Add to Cart</button>
+                      <a href="/checkout" class="btn-buy" style="text-align:center; text-decoration:none; display:block; padding:8px; border-radius:20px;">Buy Now</a>
+                   </div>
                 </div>
             </div>
             {% endfor %}
         </div>
     </section>
 </main>
+<script>
+        let count = 0;
+        function updateCart() {
+            count++;
+            const cartElement = document.getElementById('cart-count');
+            if (cartElement) {
+                cartElement.innerText = count;
+                cartElement.style.display = "inline-block"; // Ensures animation works
+                cartElement.style.transition = "transform 0.2s";
+                cartElement.style.transform = "scale(1.5)";
+                setTimeout(() => {
+                    cartElement.style.transform = "scale(1)";
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>
 
 </body>
 </html>

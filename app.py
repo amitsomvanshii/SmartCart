@@ -100,6 +100,14 @@ def recommend():
     results = df.iloc[indices.flatten()].to_dict('records')
     return render_template('index.html', products=results, query=user_input)
 
+@app.route('/checkout', methods=['GET', 'POST'])
+def checkout():
+    if request.method == 'POST':
+        # Here you would typically save the address to the DB
+        flash("Order placed successfully!", "success")
+        return redirect(url_for('home'))
+    return render_template('checkout.html')
+
 if __name__ == "__main__":
     init_db() # Create the database file if it doesn't exist
     app.run(debug=True)

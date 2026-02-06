@@ -1,12 +1,51 @@
-/* Variables for consistent branding */
 :root {
-    --amazon-blue: #131921;
-    --amazon-orange: #febd69;
-    --bg-gray: #eaeded;
-    --white: #ffffff;
-    --price-red: #B12704;
+    --bg-modern: #2f68a1;      /* Light Cream/Gray */
+    --accent-indigo: #4f46e5;  /* Modern Indigo */
+    --text-main: #1f2937;      /* Slate Gray */
+    --card-bg: #9c0606;
+    --price-green: #059669;    /* Modern Success Green */
 }
 
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-modern);
+    color: var(--text-main);
+    margin: 0;
+}
+
+.navbar {
+    background-color: var(--text-main); /* Deep Slate */
+    padding: 15px 40px;
+}
+
+/* --- The Modern Hover Effect --- */
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid #060606;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-8px); /* Lifts the card */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--accent-indigo);
+}
+
+/* Modern Buttons */
+.btn-add {
+    background: #1d1e1e;
+    color: var(--accent-indigo);
+    border: 1px solid var(--accent-indigo);
+}
+
+.btn-buy {
+    background: var(--accent-indigo);
+    color: rgb(112, 53, 53);
+    border: none;
+}
+
+.btn-buy:hover { opacity: 0.9; }
 body {
     font-family: 'Arial', sans-serif;
     background-color: var(--bg-gray);
@@ -20,7 +59,7 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 20px;
-    color: white;
+    color: rgb(7, 7, 7);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -30,7 +69,7 @@ body {
     font-size: 24px;
     font-weight: bold;
     text-decoration: none;
-    color: white;
+    color: rgb(10, 100, 149);
     margin-right: 20px;
 }
 
@@ -69,7 +108,7 @@ body {
 }
 
 .nav-link {
-    color: white;
+    color: rgb(0, 0, 0);
     text-decoration: none;
     font-size: 14px;
 }
@@ -91,7 +130,7 @@ body {
 
 .sidebar {
     width: 240px;
-    background: white;
+    background: rgb(237, 225, 225);
     padding: 20px;
     border-radius: 4px;
     height: fit-content;
@@ -115,7 +154,7 @@ body {
     border-radius: 4px;
     position: relative;
     transition: 0.3s;
-    border: 1px solid #ddd;
+    border: 1px solid #c33030;
 }
 
 .product-card:hover {
@@ -159,5 +198,5 @@ body {
 .btn-buy { background: #ffa41c; }
 
 /* --- Authentication Box (for later) --- */
-.auth-body { display: flex; justify-content: center; background: white; padding-top: 50px; }
+.auth-body { display: flex; justify-content: center; background: rgb(170, 58, 58); padding-top: 50px; }
 .auth-box { border: 1px solid #ddd; padding: 30px; border-radius: 8px; width: 350px; }
