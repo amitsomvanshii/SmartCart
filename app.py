@@ -33,9 +33,9 @@ try:
     df = pickle.load(open('smartcart_data.pkl', 'rb'))
     model = pickle.load(open('smartcart_model.pkl', 'rb'))
     tfidf = pickle.load(open('tfidf_vectorizer.pkl', 'rb'))
-    print("✅ ML Models loaded successfully!")
+    print("ML Models loaded successfully!")
 except Exception as e:
-    print(f"❌ ML Loading Error: {e}")
+    print(f"ML Loading Error: {e}")
 
 # --- 3. Routes ---
 

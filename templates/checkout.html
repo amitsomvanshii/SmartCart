@@ -1,24 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout | SmartCart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="auth-body" style="background-color: #f8f9fa;">
-    <div class="auth-box" style="width: 450px;">
-        <h2>Complete Your Purchase</h2>
-        <form action="/checkout" method="POST">
-            <label>Delivery Address</label>
-            <textarea name="address" required style="width:100%; height:80px; margin-bottom:15px; border-radius:8px; border:1px solid #ddd;"></textarea>
+<body class="auth-body">
+    <div class="auth-box" style="max-width: 500px;">
+        <a href="/" class="logo" style="text-align:center; display:block;">Smart<span>Cart</span></a>
+        <h1>Secure Checkout</h1>
+        <p>Almost there! Please provide your delivery details.</p>
+        
+        <form action="/checkout" method="POST" id="checkout-form">
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" name="address" placeholder="Enter your full street address, city, and pincode..." required style="width:100%; height:100px; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: #f8fafc; font-family: inherit; font-size: 1rem; outline: none; transition: all 0.2s;"></textarea>
+            </div>
             
-            <label>Mobile Number</label>
-            <input type="tel" name="phone" placeholder="+91" required style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ddd;">
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
             
-            <label>Quantity</label>
-            <input type="number" name="qty" value="1" min="1" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ddd;">
+            <div class="form-group">
+                <label for="qty">Quantity</label>
+                <input type="number" id="qty" name="qty" value="1" min="1" required>
+            </div>
             
-            <button type="submit" class="btn-buy" style="width:100%; padding:12px;">Confirm Order</button>
+            <button type="submit" class="btn-buy" style="width:100%; padding: 1rem; margin-top: 1.5rem; font-size: 1.1rem;">
+                <i class="fas fa-check-circle"></i> Confirm Order
+            </button>
         </form>
+        
+        <div style="margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--text-muted); font-size: 0.85rem;">
+            <span><i class="fas fa-lock"></i> SSL Secured</span>
+            <span><i class="fas fa-shield-alt"></i> Buyer Protection</span>
+        </div>
     </div>
+
+    <script>
+        const addressField = document.getElementById('address');
+        addressField.addEventListener('focus', () => {
+            addressField.style.borderColor = 'var(--primary)';
+            addressField.style.backgroundColor = '#fff';
+            addressField.style.boxShadow = '0 0 0 4px rgba(79, 70, 229, 0.1)';
+        });
+        addressField.addEventListener('blur', () => {
+            addressField.style.borderColor = 'var(--border)';
+            addressField.style.backgroundColor = '#f8fafc';
+            addressField.style.boxShadow = 'none';
+        });
+    </script>
 </body>
 </html>

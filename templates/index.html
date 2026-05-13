@@ -3,105 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartCart | ML-Powered Shopping</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="SmartCart - Your intelligent ML-powered shopping companion for the best product recommendations.">
+    <title>SmartCart | Intelligent ML-Powered Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
 <header class="navbar">
     <div class="nav-left">
-        <a href="/" class="logo">Smart<span>Cart</span></a>
+        <a href="/" class="logo" id="main-logo">Smart<span>Cart</span></a>
     </div>
     
-    <form class="nav-search" action="/recommend" method="POST">
-        <input type="text" name="user_input" placeholder="Search products (e.g., 'blue running shoes')..." required>
-        <button type="submit"><i class="fas fa-search"></i></button>
+    <form class="nav-search" action="/recommend" method="POST" id="search-form">
+        <input type="text" name="user_input" placeholder="Search products (e.g., 'blue running shoes')..." required aria-label="Search">
+        <button type="submit" aria-label="Submit Search"><i class="fas fa-search"></i></button>
     </form>
     
     <div class="nav-right">
         {% if session.get('user') %}
-            <div class="nav-link">Hello, {{ session['user'] }}<br><b>Account</b></div>
-            <a href="/logout" class="nav-link"><b>Logout</b></a>
+            <div class="nav-link">
+                <span>Hello, <b>{{ session['user'] }}</b></span>
+            </div>
+            <a href="/logout" class="nav-link" id="logout-btn"><b>Logout</b></a>
         {% else %}
-            <a href="/login" class="nav-link">Sign In</a>
-            <a href="/signup" class="nav-link"><b>Sign Up</b></a>
+            <a href="/login" class="nav-link" id="login-btn">Sign In</a>
+            <a href="/signup" class="nav-link" id="signup-btn"><b>Sign Up</b></a>
         {% endif %}
-        <div class="nav-cart">
-            <i class="fas fa-shopping-cart"></i>
+        <div class="nav-cart" id="cart-btn">
+            <i class="fas fa-shopping-bag"></i>
             <span id="cart-count">0</span>
-            <b>Cart</b>
+            <span class="nav-link"><b>Cart</b></span>
         </div>
     </div>
 </header>
 
 <main class="container">
+    <section class="hero">
+        <h1>Discover Smart Shopping</h1>
+        <p>Experience the future of e-commerce with our advanced AI-driven recommendations tailored just for you.</p>
+    </section>
+
     <aside class="sidebar">
         <h3>Filters</h3>
         <div class="filter-group">
             <h4>Category</h4>
             <ul>
-                <li>Electronics</li>
-                <li>Fashion</li>
-                <li>Home & Kitchen</li>
+                <li><i class="fas fa-laptop"></i> Electronics</li>
+                <li><i class="fas fa-tshirt"></i> Fashion</li>
+                <li><i class="fas fa-home"></i> Home & Kitchen</li>
+                <li><i class="fas fa-book"></i> Books</li>
             </ul>
         </div>
         <div class="filter-group">
             <h4>Customer Reviews</h4>
-            <p>⭐⭐⭐⭐ & Up</p>
+            <p><span class="stars">★★★★</span> & Up</p>
         </div>
     </aside>
 
     <section class="results">
         <h2 class="results-title">
-            {% if query %} Results for "{{ query }}" {% else %} Featured Products {% endif %}
+            {% if query %} 
+                <i class="fas fa-search"></i> Results for "{{ query }}" 
+            {% else %} 
+                <i class="fas fa-fire"></i> Featured Products 
+            {% endif %}
         </h2>
         
-        <div class="product-grid">
+        <div class="product-grid" id="product-list">
             {% for p in products %}
-            <div class="product-card">
+            <article class="product-card">
                 {% if p.isBestSeller %}<span class="best-seller">Best Seller</span>{% endif %}
                 <div class="img-container">
-                    <img src="{{ p.imgUrl }}" alt="product image">
+                    <img src="{{ p.imgUrl }}" alt="{{ p.title }}" loading="lazy">
                 </div>
                 <div class="product-info">
-                    <h4 title="{{ p.title }}">{{ p.title[:60] }}...</h4>
+                    <h4 title="{{ p.title }}">{{ p.title[:60] }}{% if p.title|length > 60 %}...{% endif %}</h4>
                     <div class="rating">
                         <span class="stars">★ {{ p.stars }}</span>
-                        <span class="review-count">({{ p.reviews }})</span>
+                        <span class="review-count">({{ p.reviews }} reviews)</span>
                     </div>
                     <div class="price-row">
                         <span class="currency">₹</span>
                         <span class="price-val">{{ p.price }}</span>
                     </div>
                    <div class="actions">
-                      <button class="btn-add" onclick="updateCart()">Add to Cart</button>
-                      <a href="/checkout" class="btn-buy" style="text-align:center; text-decoration:none; display:block; padding:8px; border-radius:20px;">Buy Now</a>
+                      <button class="btn-add" onclick="updateCart()" id="add-to-cart-{{ loop.index }}">Add to Cart</button>
+                      <a href="/checkout" class="btn-buy" id="buy-now-{{ loop.index }}">Buy Now</a>
                    </div>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
     </section>
 </main>
-<script>
-        let count = 0;
-        function updateCart() {
-            count++;
-            const cartElement = document.getElementById('cart-count');
-            if (cartElement) {
-                cartElement.innerText = count;
-                cartElement.style.display = "inline-block"; // Ensures animation works
-                cartElement.style.transition = "transform 0.2s";
-                cartElement.style.transform = "scale(1.5)";
-                setTimeout(() => {
-                    cartElement.style.transform = "scale(1)";
-                }, 200);
-            }
-        }
-    </script>
-</body>
-</html>
 
+<script>
+    let count = 0;
+    function updateCart() {
+        count++;
+        const cartElement = document.getElementById('cart-count');
+        if (cartElement) {
+            cartElement.innerText = count;
+            cartElement.style.display = "flex";
+            
+            // Animation
+            cartElement.animate([
+                { transform: 'scale(1)' },
+                { transform: 'scale(1.5)' },
+                { transform: 'scale(1)' }
+            ], {
+                duration: 300,
+                easing: 'ease-out'
+            });
+        }
+    }
+</script>
 </body>
 </html>
